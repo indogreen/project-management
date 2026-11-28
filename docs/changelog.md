@@ -1,5 +1,15 @@
 # Changelog
 
+## [2026-11-28] — fix(frontend): revert broken SvelteKit 3 bump and resolve npm peer dependency conflict
+
+- Memulihkan `@sveltejs/kit` dari `^3.4.1` kembali ke `^2.70.3` pada `frontend/package.json` dan `frontend/package-lock.json`.
+- Menyelesaikan error `ERESOLVE could not resolve` saat menjalankan `npm ci` yang disebabkan oleh konflik peer dependency antara `@sveltejs/adapter-auto@6.1.1` (yang mensyaratkan `@sveltejs/kit: ^2.0.0`) dengan `@sveltejs/kit@3.4.1` dari PR Dependabot #36 yang ter-merge secara prematur.
+- File yang diubah:
+  - `frontend/package.json`
+  - `frontend/package-lock.json`
+  - `docs/changelog.md`
+
+
 ## [2026-11-12] — ci(cd): skip cd workflow on fork repositories without self-hosted runner
 
 - Menambahkan kondisi pembatas `if: github.repository == 'indogreen/project-management'` pada job deploy `.github/workflows/cd.yml`.
