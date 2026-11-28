@@ -338,9 +338,9 @@ Karena server production berada di jaringan lokal/VirtualBox (`192.168.1.34`) di
      ```
 
 2. **Izin Sudo NOPASSWD untuk Systemctl Service:**
-   Jalankan `sudo visudo` di server dan tambahkan:
+   Jalankan `sudo visudo` di server dan tambahkan (sesuaikan `<user>` dengan user akun runner di server, misalnya `riza`):
    ```text
-   indogreen ALL=(ALL) NOPASSWD: /bin/systemctl restart indogreen-backend.service, /bin/systemctl restart indogreen-frontend.service
+   riza ALL=(ALL) NOPASSWD: /bin/systemctl restart pm-idg-be.service, /bin/systemctl restart pm-idg-fe.service, /bin/systemctl restart indogreen-backend.service, /bin/systemctl restart indogreen-frontend.service
    ```
 
 ### 2. Alur Eksekusi Otomatis `.github/workflows/cd.yml`
@@ -350,5 +350,5 @@ Setiap kali kode di-push ke branch `main`:
 1. Otentikasi dan sinkronisasi Git otomatis via `GITHUB_TOKEN`: `git fetch https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}.git main` dan `git reset --hard FETCH_HEAD` di direktori proyek `/opt/lampp/htdocs/project/indogreen/project-management`.
 2. Backend: `composer install --no-dev --optimize-autoloader`, `php artisan migrate --force`, `php artisan optimize:clear`, pembuatan ulang cache config/route/view, dan `php artisan queue:restart`.
 3. Frontend: `npm ci`, `npm run build`.
-4. Service Restart: `sudo systemctl restart indogreen-backend.service indogreen-frontend.service`.
+4. Service Restart: `sudo systemctl restart pm-idg-be.service` dan `sudo systemctl restart pm-idg-fe.service` (dengan fallback ke `indogreen-backend.service` / `indogreen-frontend.service`).
 5. Health Check otomatis pada port internal `8004/up` dan `8005`.
