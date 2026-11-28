@@ -60,7 +60,9 @@ Environment=NODE_ENV=development
 WantedBy=multi-user.target
 ```
 
-> **Catatan Penyesuaian:** Sesuaikan `User`, `Group`, path binary `php`, dan `WorkingDirectory` dengan direktori aktual di server Anda.
+> **Catatan Penyesuaian:** 
+> - Sesuaikan `User`, `Group`, path binary `php`, dan `WorkingDirectory` dengan direktori aktual di server Anda.
+> - Pada host `indogreen-VirtualBox`, service backend menggunakan nama unit `/etc/systemd/system/pm-idg-be.service` (dengan user `riza` dan dependency `xampp-mysql.service`). Anda dapat membuat alias symlink: `sudo ln -sf /etc/systemd/system/pm-idg-be.service /etc/systemd/system/indogreen-backend.service`.
 
 ---
 

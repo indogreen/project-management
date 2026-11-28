@@ -59,8 +59,8 @@ jobs:
           npm run build
 
           echo "🔄 [4/5] Restarting Systemd Services..."
-          sudo systemctl restart indogreen-backend.service
-          sudo systemctl restart indogreen-frontend.service
+          sudo systemctl restart pm-idg-be.service 2>/dev/null || sudo systemctl restart indogreen-backend.service
+          sudo systemctl restart pm-idg-fe.service 2>/dev/null || sudo systemctl restart indogreen-frontend.service
 
           echo "🩺 [5/5] Performing Health Check..."
           sleep 3
